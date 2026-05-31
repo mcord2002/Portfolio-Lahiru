@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { Menu, X, ArrowUpRight, Sparkles } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { cn, getInitials } from '@/lib/utils';
 
 const links = [
   { href: '#home', label: 'Home', num: '01' },
@@ -14,7 +15,14 @@ const links = [
   { href: '#contact', label: 'Contact', num: '07' },
 ];
 
-export function Navbar({ contactEmail }: { contactEmail?: string }) {
+export function Navbar({
+  contactEmail,
+  displayName = 'Lahiru Kalana',
+}: {
+  contactEmail?: string;
+  displayName?: string;
+}) {
+  const initials = getInitials(displayName);
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState('#home');
@@ -66,13 +74,13 @@ export function Navbar({ contactEmail }: { contactEmail?: string }) {
           <a href="#home" className="group flex shrink-0 items-center gap-3">
             <div className="relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl border border-primary/30 bg-gradient-to-br from-primary/20 to-accent/20 transition group-hover:border-primary/50">
               <span className="font-[family-name:var(--font-display)] text-sm font-bold gradient-text">
-                LK
+                {initials}
               </span>
               <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-accent/10 opacity-0 transition group-hover:opacity-100" />
             </div>
             <div className="hidden sm:block">
               <p className="font-[family-name:var(--font-display)] text-sm font-semibold leading-tight">
-                Lahiru Kalana
+                {displayName}
               </p>
               <p className="flex items-center gap-1 text-[10px] uppercase tracking-widest text-muted">
                 <Sparkles size={10} className="text-primary" />

@@ -11,6 +11,7 @@ import { Certificates } from '@/components/home/Certificates';
 import { ContentCreator } from '@/components/home/ContentCreator';
 import { Contact } from '@/components/home/Contact';
 import { publicApi } from '@/lib/api';
+import { getDisplayName } from '@/lib/utils';
 import type { Settings } from '@/lib/types';
 
 export const dynamic = 'force-dynamic';
@@ -27,12 +28,13 @@ export default async function HomePage() {
     ]);
 
   const siteSettings = settings as Settings;
+  const displayName = getDisplayName(siteSettings.hero_title);
 
   return (
     <>
       <PageLoader />
       <ScrollProgress />
-      <Navbar contactEmail={siteSettings.contact_email} />
+      <Navbar contactEmail={siteSettings.contact_email} displayName={displayName} />
       <main className="relative z-[2]">
         <Hero
           settings={siteSettings}
@@ -48,7 +50,7 @@ export default async function HomePage() {
         <ContentCreator links={socialLinks} />
         <Contact settings={siteSettings} />
       </main>
-      <Footer />
+      <Footer displayName={displayName} />
     </>
   );
 }
