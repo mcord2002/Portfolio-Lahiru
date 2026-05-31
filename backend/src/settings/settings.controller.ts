@@ -5,7 +5,7 @@ import { UpdateSettingsDto } from './dto/update-settings.dto';
 
 @Controller('settings')
 export class SettingsController {
-  constructor(private settingsService: SettingsService) {}
+  constructor(private readonly settingsService: SettingsService) {}
 
   @Get()
   getAll() {
@@ -15,6 +15,8 @@ export class SettingsController {
   @Put()
   @UseGuards(JwtAuthGuard)
   upsertMany(@Body() data: UpdateSettingsDto) {
-    return this.settingsService.upsertMany(data);
+    return this.settingsService.upsertMany(
+      data as unknown as Record<string, string | undefined>,
+    );
   }
 }
