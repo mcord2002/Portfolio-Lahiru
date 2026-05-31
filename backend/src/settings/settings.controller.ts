@@ -1,6 +1,7 @@
 import { Controller, Get, Put, Body, UseGuards } from '@nestjs/common';
 import { SettingsService } from './settings.service';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
+import { UpdateSettingsDto } from './dto/update-settings.dto';
 
 @Controller('settings')
 export class SettingsController {
@@ -13,7 +14,7 @@ export class SettingsController {
 
   @Put()
   @UseGuards(JwtAuthGuard)
-  upsertMany(@Body() data: Record<string, string>) {
+  upsertMany(@Body() data: UpdateSettingsDto) {
     return this.settingsService.upsertMany(data);
   }
 }

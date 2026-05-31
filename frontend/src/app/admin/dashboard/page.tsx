@@ -23,7 +23,7 @@ export default function DashboardPage() {
   return (
     <div>
       <h1 className="mb-2 text-3xl font-bold">Dashboard</h1>
-      <p className="mb-8 text-muted">Welcome to Menuwan Portfolio CMS</p>
+      <p className="mb-8 text-muted">Welcome to Lahiru Portfolio CMS</p>
 
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {statCards.map(({ key, label, icon: Icon, color }) => (

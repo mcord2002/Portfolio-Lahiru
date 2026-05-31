@@ -34,7 +34,7 @@ function ContactInfo({ settings }: { settings: Settings }) {
           <div className="min-w-0">
             <p className="text-xs text-muted">Email</p>
             <p className="truncate text-sm font-medium">
-              {settings.contact_email ?? 'menuwankalhara@gmail.com'}
+              {settings.contact_email ?? 'lahiru12@gmail.com'}
             </p>
           </div>
         </div>

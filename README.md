@@ -1,4 +1,4 @@
-# Menuwan Portfolio CMS
+# Lahiru Portfolio CMS
 
 Full-stack portfolio website with admin dashboard for content management.
 

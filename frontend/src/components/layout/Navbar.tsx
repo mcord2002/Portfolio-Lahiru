@@ -66,13 +66,13 @@ export function Navbar({ contactEmail }: { contactEmail?: string }) {
           <a href="#home" className="group flex shrink-0 items-center gap-3">
             <div className="relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl border border-primary/30 bg-gradient-to-br from-primary/20 to-accent/20 transition group-hover:border-primary/50">
               <span className="font-[family-name:var(--font-display)] text-sm font-bold gradient-text">
-                MK
+                LK
               </span>
               <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-accent/10 opacity-0 transition group-hover:opacity-100" />
             </div>
             <div className="hidden sm:block">
               <p className="font-[family-name:var(--font-display)] text-sm font-semibold leading-tight">
-                Menuwan Kalhara
+                Lahiru Kalana
               </p>
               <p className="flex items-center gap-1 text-[10px] uppercase tracking-widest text-muted">
                 <Sparkles size={10} className="text-primary" />
@@ -228,7 +228,7 @@ export function Navbar({ contactEmail }: { contactEmail?: string }) {
                   <ArrowUpRight size={18} />
                 </a>
                 <p className="text-center text-xs text-muted">
-                  {contactEmail ?? 'menuwankalhara@gmail.com'}
+                  {contactEmail ?? 'lahiru12@gmail.com'}
                 </p>
               </motion.div>
             </motion.div>

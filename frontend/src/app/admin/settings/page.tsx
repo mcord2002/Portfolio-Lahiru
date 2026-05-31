@@ -17,6 +17,15 @@ import { cn } from '@/lib/utils';
 
 type Tab = 'profile' | 'hero' | 'about' | 'contact' | 'account';
 
+function getErrorMessage(err: unknown, fallback: string) {
+  const data = (err as { response?: { data?: { message?: string | string[] } } })
+    ?.response?.data;
+  const message = data?.message;
+  if (Array.isArray(message)) return message.join(', ');
+  if (typeof message === 'string') return message;
+  return fallback;
+}
+
 const tabs: { id: Tab; label: string; icon: typeof User }[] = [
   { id: 'profile', label: 'Profile Photo', icon: User },
   { id: 'hero', label: 'Hero Section', icon: Sparkles },
@@ -25,7 +34,7 @@ const tabs: { id: Tab; label: string; icon: typeof User }[] = [
   { id: 'account', label: 'Account', icon: Lock },
 ];
 
-const defaultSiteSettings = {
+const defaultSiteSettings: Settings = {
   hero_title: '',
   hero_subtitle: '',
   hero_role: '',
@@ -60,9 +69,13 @@ export default function AdminSettingsPage() {
         setSite({ ...defaultSiteSettings, ...settings });
         setAccount({ name: user.name ?? '', email: user.email });
       })
-      .catch(console.error)
+      .catch(() => setError('Failed to load settings. Check that the backend is running.'))
       .finally(() => setLoading(false));
   }, []);
+
+  const applySavedSettings = (settings: Settings) => {
+    setSite({ ...defaultSiteSettings, ...settings });
+  };
 
   const showSuccess = (msg: string) => {
     setMessage(msg);
@@ -70,25 +83,43 @@ export default function AdminSettingsPage() {
     setTimeout(() => setMessage(''), 4000);
   };
 
-  const saveSiteSettings = async () => {
+  const saveSettings = async (
+    payload: Partial<Settings>,
+    successMessage: string,
+  ) => {
     setSaving(true);
     setError('');
     try {
-      let profileImageUrl = site.profile_image;
+      const updated = await adminApi.updateSettings(payload);
+      applySavedSettings(updated);
+      showSuccess(successMessage);
+    } catch (err: unknown) {
+      setError(getErrorMessage(err, 'Failed to save settings'));
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const saveSiteSettings = async (payload: Partial<Settings>, successMessage: string) => {
+    setSaving(true);
+    setError('');
+    try {
+      let profileImageUrl = payload.profile_image ?? site.profile_image;
 
       if (profileFile) {
         const uploaded = await adminApi.uploadImage(profileFile);
         profileImageUrl = uploaded.url;
       }
 
-      await adminApi.updateSettings({ ...site, profile_image: profileImageUrl });
-      setSite((prev) => ({ ...prev, profile_image: profileImageUrl }));
+      const updated = await adminApi.updateSettings({
+        ...payload,
+        ...(profileImageUrl !== undefined ? { profile_image: profileImageUrl } : {}),
+      });
+      applySavedSettings(updated);
       setProfileFile(null);
-      showSuccess('Site settings saved successfully!');
+      showSuccess(successMessage);
     } catch (err: unknown) {
-      const msg = (err as { response?: { data?: { message?: string } } })?.response
-        ?.data?.message;
-      setError(typeof msg === 'string' ? msg : 'Failed to save settings');
+      setError(getErrorMessage(err, 'Failed to save settings'));
     } finally {
       setSaving(false);
     }
@@ -105,9 +136,7 @@ export default function AdminSettingsPage() {
       setAccount({ name: user.name ?? '', email: user.email });
       showSuccess('Account updated successfully!');
     } catch (err: unknown) {
-      const msg = (err as { response?: { data?: { message?: string } } })?.response
-        ?.data?.message;
-      setError(typeof msg === 'string' ? msg : 'Failed to update account');
+      setError(getErrorMessage(err, 'Failed to update account'));
     } finally {
       setSaving(false);
     }
@@ -130,9 +159,7 @@ export default function AdminSettingsPage() {
       setPasswords({ current: '', new: '', confirm: '' });
       showSuccess('Password changed successfully!');
     } catch (err: unknown) {
-      const msg = (err as { response?: { data?: { message?: string } } })?.response
-        ?.data?.message;
-      setError(typeof msg === 'string' ? msg : 'Failed to change password');
+      setError(getErrorMessage(err, 'Failed to change password'));
     } finally {
       setSaving(false);
     }
@@ -209,7 +236,7 @@ export default function AdminSettingsPage() {
                     />
                   ) : (
                     <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-primary to-accent text-3xl font-bold">
-                      MK
+                      LK
                     </div>
                   )}
                 </div>
@@ -230,7 +257,16 @@ export default function AdminSettingsPage() {
                   )}
                 </div>
               </div>
-              <Button onClick={saveSiteSettings} disabled={saving} className="mt-6">
+              <Button
+                onClick={() =>
+                  saveSiteSettings(
+                    { profile_image: site.profile_image },
+                    'Profile photo saved successfully!',
+                  )
+                }
+                disabled={saving}
+                className="mt-6"
+              >
                 <Save size={16} />
                 {saving ? 'Saving...' : 'Save Photo'}
               </Button>
@@ -246,7 +282,7 @@ export default function AdminSettingsPage() {
                   <Input
                     value={site.hero_title}
                     onChange={(e) => setSite({ ...site, hero_title: e.target.value })}
-                    placeholder="Hi, I'm Menuwan Kalhara"
+                    placeholder="Hi, I'm Lahiru Kalana"
                   />
                 </div>
                 <div>
@@ -275,7 +311,21 @@ export default function AdminSettingsPage() {
                   />
                 </div>
               </div>
-              <Button onClick={saveSiteSettings} disabled={saving} className="mt-6">
+              <Button
+                onClick={() =>
+                  saveSettings(
+                    {
+                      hero_title: site.hero_title,
+                      hero_subtitle: site.hero_subtitle,
+                      hero_role: site.hero_role,
+                      hero_bio: site.hero_bio,
+                    },
+                    'Hero section saved successfully!',
+                  )
+                }
+                disabled={saving}
+                className="mt-6"
+              >
                 <Save size={16} />
                 {saving ? 'Saving...' : 'Save Hero'}
               </Button>
@@ -319,7 +369,21 @@ export default function AdminSettingsPage() {
                   />
                 </div>
               </div>
-              <Button onClick={saveSiteSettings} disabled={saving} className="mt-6">
+              <Button
+                onClick={() =>
+                  saveSettings(
+                    {
+                      about_bio: site.about_bio,
+                      about_education: site.about_education,
+                      about_degree: site.about_degree,
+                      about_goals: site.about_goals,
+                    },
+                    'About section saved successfully!',
+                  )
+                }
+                disabled={saving}
+                className="mt-6"
+              >
                 <Save size={16} />
                 {saving ? 'Saving...' : 'Save About'}
               </Button>
@@ -338,7 +402,7 @@ export default function AdminSettingsPage() {
                     onChange={(e) =>
                       setSite({ ...site, contact_email: e.target.value })
                     }
-                    placeholder="menuwankalhara@gmail.com"
+                    placeholder="lahiru12@gmail.com"
                   />
                 </div>
                 <div>
@@ -352,7 +416,19 @@ export default function AdminSettingsPage() {
                   />
                 </div>
               </div>
-              <Button onClick={saveSiteSettings} disabled={saving} className="mt-6">
+              <Button
+                onClick={() =>
+                  saveSettings(
+                    {
+                      contact_email: site.contact_email,
+                      contact_location: site.contact_location,
+                    },
+                    'Contact info saved successfully!',
+                  )
+                }
+                disabled={saving}
+                className="mt-6"
+              >
                 <Save size={16} />
                 {saving ? 'Saving...' : 'Save Contact Info'}
               </Button>
@@ -371,7 +447,7 @@ export default function AdminSettingsPage() {
                       onChange={(e) =>
                         setAccount({ ...account, name: e.target.value })
                       }
-                      placeholder="Menuwan Kalhara"
+                      placeholder="Lahiru Kalana"
                     />
                   </div>
                   <div>

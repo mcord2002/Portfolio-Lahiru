@@ -21,10 +21,22 @@ export class SettingsService {
     });
   }
 
-  async upsertMany(data: Record<string, string>) {
-    await Promise.all(
-      Object.entries(data).map(([key, value]) =>
-        this.upsert(key, value),
+  async upsertMany(data: Record<string, string | undefined>) {
+    const entries = Object.entries(data).filter(
+      ([, value]) => value !== undefined,
+    ) as [string, string][];
+
+    if (entries.length === 0) {
+      return this.getAll();
+    }
+
+    await this.prisma.$transaction(
+      entries.map(([key, value]) =>
+        this.prisma.setting.upsert({
+          where: { key },
+          create: { key, value: String(value) },
+          update: { value: String(value) },
+        }),
       ),
     );
 

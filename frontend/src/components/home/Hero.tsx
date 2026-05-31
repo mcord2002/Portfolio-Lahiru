@@ -44,7 +44,7 @@ export function Hero({
             transition={{ delay: 0.1 }}
             className="font-[family-name:var(--font-display)] text-3xl font-bold leading-tight sm:text-4xl md:text-5xl lg:text-5xl xl:text-6xl"
           >
-            {settings.hero_title ?? "Hi, I'm Menuwan Kalhara"}
+            {settings.hero_title ?? "Hi, I'm Lahiru Kalana"}
           </motion.h1>
 
           <motion.p

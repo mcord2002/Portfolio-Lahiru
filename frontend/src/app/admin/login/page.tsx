@@ -49,7 +49,7 @@ export default function AdminLoginPage() {
             <Lock className="text-primary" size={24} />
           </div>
           <h1 className="text-2xl font-bold">Admin Login</h1>
-          <p className="mt-1 text-sm text-muted">Menuwan Portfolio CMS</p>
+          <p className="mt-1 text-sm text-muted">Lahiru Portfolio CMS</p>
         </div>
 
         {error && (

@@ -25,11 +25,11 @@ export const viewport = {
 };
 
 export const metadata: Metadata = {
-  title: 'Menuwan Kalhara | Full Stack Developer',
+  title: 'Lahiru Kalana | Full Stack Developer',
   description:
-    'Professional portfolio of Menuwan Kalhara — IT Undergraduate at SLIIT and Full Stack Developer specializing in Next.js, NestJS, and modern web technologies.',
+    'Professional portfolio of Lahiru Kalana — IT Undergraduate at SLIIT and Full Stack Developer specializing in Next.js, NestJS, and modern web technologies.',
   keywords: [
-    'Menuwan Kalhara',
+    'Lahiru Kalana',
     'Full Stack Developer',
     'SLIIT',
     'Next.js',

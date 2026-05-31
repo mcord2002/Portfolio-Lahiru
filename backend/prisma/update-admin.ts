@@ -52,7 +52,7 @@ async function main() {
     data: {
       email: newEmail,
       password: hashed,
-      name: 'Menuwan Kalhara',
+      name: 'Lahiru Kalana',
     },
   });
   console.log('Admin user created successfully.');

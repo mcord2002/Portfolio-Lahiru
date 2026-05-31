@@ -40,7 +40,7 @@ export function AdminSidebar() {
     <aside className="flex w-64 flex-col border-r border-white/10 bg-surface">
       <div className="border-b border-white/10 p-6">
         <Link href="/admin/dashboard" className="text-lg font-bold gradient-text">
-          Menuwan CMS
+          Lahiru CMS
         </Link>
         <p className="mt-1 text-xs text-muted">Admin Dashboard</p>
       </div>

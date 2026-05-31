@@ -125,12 +125,12 @@ export function HeroProfileShowcase({ settings }: HeroProfileShowcaseProps) {
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
                     src={settings.profile_image}
-                    alt="Menuwan Kalhara"
+                    alt="Lahiru Kalana"
                     className="h-full w-full object-cover"
                   />
                 ) : (
                   <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-primary to-accent text-5xl font-bold sm:text-6xl lg:text-7xl">
-                    MK
+                    LK
                   </div>
                 )}
               </div>

@@ -12,11 +12,11 @@ async function main() {
   await prisma.user.upsert({
     where: { email },
     update: {},
-    create: { email, password: hashed, name: 'Menuwan Kalhara' },
+    create: { email, password: hashed, name: 'Lahiru Kalana' },
   });
 
   const defaultSettings = {
-    hero_title: "Hi, I'm Menuwan Kalhara",
+    hero_title: "Hi, I'm Lahiru Kalana",
     hero_subtitle: 'IT Undergraduate @ SLIIT',
     hero_role: 'Full Stack Developer',
     hero_bio:
@@ -28,7 +28,7 @@ async function main() {
     about_goals:
       'Become a skilled full-stack developer and contribute to impactful software projects.',
     profile_image: '',
-    contact_email: 'menuwankalhara@gmail.com',
+    contact_email: 'lahiru12@gmail.com',
     contact_location: 'Sri Lanka',
   };
 
